@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Product - Fresh Market</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="dashboard-container">
+    <h1>Add New Product</h1>
+    <a href="{{ url_for('dashboard') }}" class="logout-btn">Back to Dashboard</a>
+
+    <form method="POST">
+        <input type="text" name="name" placeholder="Product Name" required><br>
+        <select name="category" required>
+            {% for cat in categories %}
+                <option value="{{ cat }}">{{ cat }}</option>
+            {% endfor %}
+        </select><br>
+        <input type="number" step="0.01" name="price" placeholder="Price" required><br>
+        <input type="number" name="quantity" placeholder="Quantity" required><br>
+        <input type="text" name="image" placeholder="Image filename (in static/images/)"><br>
+        <button type="submit">Add Product</button>
+    </form>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <p class="{{ category }}">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+</div>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - Fresh Market</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="dashboard-container">
+    <header>
+        <h1>Fresh Market Dashboard</h1>
+        <a href="{{ url_for('logout') }}" class="btn logout-btn">Logout</a>
+    </header>
+    <div class="categories-grid">
+        {% for category in categories %}
+        <a href="{{ url_for('category', category=category) }}" class="category-card">
+            <h2>{{ category }}</h2>
+        </a>
+        {% endfor %}
+    </div>
+</div>
+</body>
+</html>
